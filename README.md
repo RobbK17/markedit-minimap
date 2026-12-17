@@ -9,7 +9,7 @@ Click the map, or drag the band, to scroll. The wheel scrolls it too. **Extensio
 In MarkEdit, open **Extensions → Actions → Install from URL…** and paste:
 
 ```
-https://github.com/RobbK17/markedit-minimap/releases/download/v0.1.0/markedit-minimap.js
+https://github.com/RobbK17/markedit-minimap/releases/download/v0.1.1/markedit-minimap.js
 ```
 
 Restart MarkEdit when it asks. To install by hand, save that file as:

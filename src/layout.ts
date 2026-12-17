@@ -25,6 +25,14 @@ export type DrawnBar = {
 
 const ATX = /^ {0,3}#{1,6}(?:[ \t]|$)/;
 
+/**
+ * Document edits should wait before the map is redrawn.
+ * `geometryChanged` is also true whenever `docChanged` is true, so it cannot be used to detect a resize.
+ */
+export function deferDocumentDraw(docChanged: boolean, themeChanged: boolean): boolean {
+  return docChanged && !themeChanged;
+}
+
 export function isHeadingLine(text: string): boolean {
   return ATX.test(text);
 }

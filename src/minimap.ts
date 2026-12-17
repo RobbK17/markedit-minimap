@@ -3,6 +3,7 @@ import { EditorView, ViewPlugin, type ViewUpdate } from '@codemirror/view';
 import {
   barWidth,
   barsFromBlocks,
+  deferDocumentDraw,
   isHeadingLine,
   scrollTopForBandTop,
   viewportBand,
@@ -108,7 +109,7 @@ class Minimap {
     const themeChanged = dark !== this.dark;
     this.dark = dark;
     if (update.docChanged || update.geometryChanged || themeChanged) {
-      this.redraw(update.docChanged && !update.geometryChanged && !themeChanged);
+      this.redraw(deferDocumentDraw(update.docChanged, themeChanged));
     } else if (update.viewportChanged) {
       this.drawBand();
     }

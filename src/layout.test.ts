@@ -3,10 +3,18 @@ import { test } from 'node:test';
 import {
   barWidth,
   barsFromBlocks,
+  deferDocumentDraw,
   isHeadingLine,
   scrollTopForBandTop,
   viewportBand,
 } from './layout.ts';
+
+test('defers a document edit even though geometryChanged is also set', () => {
+  assert.equal(deferDocumentDraw(true, false), true);
+  assert.equal(deferDocumentDraw(true, true), false);
+  assert.equal(deferDocumentDraw(false, false), false);
+  assert.equal(deferDocumentDraw(false, true), false);
+});
 
 test('treats spaced hashes as headings', () => {
   assert.equal(isHeadingLine('# Notes'), true);
